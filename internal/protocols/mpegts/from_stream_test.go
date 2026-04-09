@@ -1,7 +1,9 @@
 package mpegts
 
 import (
+	"bufio"
 	"fmt"
+	"io"
 	"testing"
 
 	"github.com/bluenviron/gortsplib/v5/pkg/description"
@@ -52,7 +54,7 @@ func TestFromStreamSkipUnsupportedTracks(t *testing.T) {
 		}),
 	}
 
-	err := FromStream(desc, r, nil, nil, 0)
+	err := FromStream(desc, r, bufio.NewWriter(io.Discard), nil, 0)
 	require.NoError(t, err)
 
 	require.Equal(t, 1, n)
